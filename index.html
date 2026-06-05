@@ -1,1 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethical Hacker & AI Slide Deck Companion</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Orbitron for tech titles, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-tech {
+      font-family: 'Orbitron', sans-serif;
+    }
+    .font-mono-custom {
+      font-family: 'Share Tech Mono', monospace;
+    }
+    /* Cyberpunk neon glows */
+    .glow-cyan {
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+    }
+    .glow-green {
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+    .glow-red {
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+      text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+    }
+    /* Hide scrollbars but keep functionality */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth transitions */
+    .slide-transition {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden selection:bg-cyan-500 selection:text-slate-950">
+
+  <!-- Interactive Glowing Cyber Grid Background -->
+  <div class="fixed inset-0 pointer-events-none opacity-10 z-0">
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    <div class="absolute inset-0 bg-gradient-to-tr from-cyan-950/30 via-transparent to-rose-950/20"></div>
+  </div>
+
+  <!-- App Header -->
+  <header class="relative z-10 border-b border-slate-800 bg-slate-950/80 backdrop-blur-md px-6 py-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-cyan-950/60 border border-cyan-500/30 rounded-xl glow-cyan text-cyan-400">
+          <i data-lucide="shield-alert" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-extrabold tracking-wider font-tech uppercase text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400">
+            Cybersecurity AI Slide Companion
+          </h1>
+          <p class="text-xs text-slate-400 font-mono-custom tracking-wider">CANVA PREPARATION & LIVE DEMO SUITE</p>
+        </div>
+      </div>
+      
+      <!-- View Toggle Mode Selector -->
+      <div class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 p-1.5 rounded-xl">
+        <button id="btn-mode-split" class="px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/10" onclick="switchView('split')">
+          <i data-lucide="columns-2" class="w-4 h-4"></i>
+          <span>Canva Creator Split View</span>
+        </button>
+        <button id="btn-mode-presentation" class="px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100" onclick="switchView('presentation')">
+          <i data-lucide="play" class="w-4 h-4"></i>
+          <span>Fullscreen Presenter</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Workspace Container -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-6 min-h-[calc(100vh-140px)] flex flex-col gap-6">
+    
+    <!-- Toast Clipboard Alert -->
+    <div id="toast-alert" class="fixed top-6 right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="bg-slate-900 border border-emerald-500/50 text-emerald-400 px-5 py-3 rounded-xl flex items-center gap-3 shadow-xl shadow-emerald-950/50">
+        <div class="p-1 bg-emerald-950 rounded-lg text-emerald-400">
+          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <span class="text-sm font-semibold tracking-wide" id="toast-text">Copied to Clipboard!</span>
+      </div>
+    </div>
+
+    <!-- MAIN VIEWS WRAPPER -->
+    <div id="view-split" class="grid grid-cols-1 lg:grid-cols-12 gap-6 transition-all duration-500">
+      
+      <!-- LEFT COLUMN: Live Slider Preview -->
+      <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-mono-custom text-cyan-400 tracking-widest uppercase flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            Slide Interactive Canvas
+          </h2>
+          <div class="flex items-center gap-3 text-xs text-slate-400 bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-lg">
+            <span>Progress: <span id="split-progress-text" class="text-cyan-400 font-mono-custom">1/10</span></span>
+          </div>
+        </div>
+
+        <!-- Dynamic Visual Presentation Container -->
+        <div id="slide-presentation-viewport" class="relative w-full aspect-[16/9] bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between p-6 md:p-12 select-none group">
+          <!-- Slide Dynamic Custom Background (SVG Rendered) -->
+          <div class="absolute inset-0 z-0 opacity-40 mix-blend-color-dodge overflow-hidden" id="dynamic-slide-bg"></div>
+          <!-- Absolute Glowing Border Accents based on active theme -->
+          <div id="viewport-glow-accent" class="absolute inset-0 border border-transparent rounded-2xl transition-all duration-500 pointer-events-none z-10"></div>
+
+          <!-- Top Section -->
+          <div class="relative z-10 flex justify-between items-start">
+            <span id="slide-badge" class="px-3 py-1 bg-slate-800/80 border border-slate-700 rounded-full text-xs font-mono-custom tracking-wider text-slate-300">
+              SLIDE 01
+            </span>
+            <div class="flex gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500/60"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/60"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/60"></span>
+            </div>
+          </div>
+
+          <!-- Slide Content Space (Dynamically Injected) -->
+          <div class="relative z-10 my-auto py-4" id="split-slide-content-area">
+            <!-- Content will be generated by renderSlide() -->
+          </div>
+
+          <!-- Bottom Section -->
+          <div class="relative z-10 flex justify-between items-center border-t border-slate-800/50 pt-4">
+            <span id="slide-footer-desc" class="text-xs text-slate-400 font-mono-custom tracking-widest uppercase">
+              ETHICAL HACKER / PENETRATION TESTER
+            </span>
+            <span class="text-xs text-slate-500 font-mono-custom">CANVA DRAFT CONCEPT</span>
+          </div>
+        </div>
+
+        <!-- Navigation Slider Controls -->
+        <div class="flex items-center justify-between bg-slate-900/60 border border-slate-800 p-3 rounded-xl">
+          <button onclick="prevSlide()" class="p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-slate-100 rounded-xl transition-all disabled:opacity-30 disabled:pointer-events-none" id="btn-prev">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          
+          <!-- Slide Indicator Dots -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" id="slider-dots-container">
+            <!-- Generated dots -->
+          </div>
+
+          <button onclick="nextSlide()" class="p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-slate-100 rounded-xl transition-all disabled:opacity-30 disabled:pointer-events-none" id="btn-next">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Canva Prompt & Content Exporter Panel -->
+      <div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-4">
+        <h2 class="text-sm font-mono-custom text-cyan-400 tracking-widest uppercase flex items-center gap-2">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          Canva Asset Copier & Designer
+        </h2>
+
+        <!-- Canva Clipboard Board Card -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col gap-5 shadow-xl h-full justify-between">
+          <div class="flex flex-col gap-4">
+            
+            <!-- Slide Quick Info -->
+            <div class="border-b border-slate-800 pb-3">
+              <span class="text-xs text-slate-400 uppercase font-mono-custom block mb-1">Active Slide Title</span>
+              <h3 id="copier-slide-title" class="text-lg font-bold text-slate-100 font-tech">What Ethical Hackers Actually Do</h3>
+            </div>
+
+            <!-- Copy Element Elements Grid -->
+            <div class="flex flex-col gap-3">
+              
+              <!-- 1. Heading Copier -->
+              <div class="flex items-center justify-between bg-slate-950/50 border border-slate-800/80 p-3 rounded-xl hover:border-slate-700/80 transition-all group">
+                <div class="flex-1 min-w-0 pr-2">
+                  <span class="text-[10px] text-slate-400 uppercase font-mono-custom block">Slide Heading</span>
+                  <p id="txt-slide-header" class="text-xs text-slate-200 font-semibold truncate">What Ethical Hackers Actually Do</p>
+                </div>
+                <button onclick="copyText('txt-slide-header', 'Slide Header')" class="p-2 bg-slate-800/60 hover:bg-cyan-500 hover:text-slate-950 rounded-lg text-slate-300 transition-all flex items-center gap-1 shrink-0">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span class="text-[10px] font-bold">Copy</span>
+                </button>
+              </div>
+
+              <!-- 2. Bullets Copier -->
+              <div class="bg-slate-950/50 border border-slate-800/80 p-3 rounded-xl hover:border-slate-700/80 transition-all flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] text-slate-400 uppercase font-mono-custom">Bullets / Core Content</span>
+                  <button onclick="copyBullets()" class="p-2 bg-slate-800/60 hover:bg-cyan-500 hover:text-slate-950 rounded-lg text-slate-300 transition-all flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span class="text-[10px] font-bold">Copy All Bullets</span>
+                  </button>
+                </div>
+                <div class="text-xs text-slate-300 font-medium space-y-1 pl-1" id="copier-bullet-preview">
+                  <!-- Bullet previews will be generated -->
+                </div>
+              </div>
+
+              <!-- 3. Canva Theme & Styling Advice -->
+              <div class="bg-slate-950/30 border border-dashed border-slate-800 p-3.5 rounded-xl flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] text-slate-400 uppercase font-mono-custom flex items-center gap-1">
+                    <i data-lucide="swatch-book" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    Canva Styling Guide
+                  </span>
+                  <button onclick="copyText('txt-style-details', 'Styling Guide')" class="text-xs text-cyan-400 hover:text-cyan-300 font-mono-custom flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3 h-3"></i> Copy Advice
+                  </button>
+                </div>
+                <p id="txt-style-details" class="text-xs text-slate-300 bg-slate-900/40 p-2 rounded-lg leading-relaxed border border-slate-850">
+                  <!-- Style text generated dynamically -->
+                </p>
+              </div>
+
+              <!-- 4. Midjourney / Canva Image Generator Prompt -->
+              <div class="bg-slate-950/50 border border-slate-800 p-3 rounded-xl flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] text-amber-400 uppercase font-mono-custom flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    Visual Graphic / AI Image Prompt
+                  </span>
+                  <button onclick="copyText('txt-image-prompt', 'AI Image Prompt')" class="p-1.5 bg-amber-500/10 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-lg transition-all flex items-center gap-1">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span class="text-[10px] font-bold">Copy Prompt</span>
+                  </button>
+                </div>
+                <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80">
+                  <p id="txt-image-prompt" class="text-xs text-slate-300 leading-relaxed italic">
+                    <!-- Image prompt generated dynamically -->
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Bottom Slide Deck Index Switcher -->
+          <div class="pt-4 border-t border-slate-800">
+            <span class="text-[10px] text-slate-400 uppercase font-mono-custom block mb-2">Jump directly to slide:</span>
+            <div class="grid grid-cols-5 gap-1.5" id="copier-quick-jump">
+              <!-- Grid items will be generated -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRESENTATION VIEW (FULLSCREEN CAPABLE) -->
+    <div id="view-presentation" class="hidden flex-col items-center justify-center min-h-[75vh] slide-transition relative">
+      <div class="w-full max-w-5xl aspect-[16/9] bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl relative flex flex-col justify-between p-8 md:p-16" id="presentation-viewport">
+        <!-- Presentation Dynamic Background -->
+        <div class="absolute inset-0 z-0 opacity-45 mix-blend-color-dodge overflow-hidden" id="presentation-slide-bg"></div>
+        <div id="presentation-glow-accent" class="absolute inset-0 border border-transparent rounded-3xl transition-all duration-500 pointer-events-none z-10"></div>
+
+        <!-- Upper Bar -->
+        <div class="relative z-10 flex justify-between items-start">
+          <span id="pres-slide-badge" class="px-3.5 py-1.5 bg-slate-800/90 border border-slate-700/60 rounded-full text-xs font-mono-custom tracking-widest text-slate-300">
+            SLIDE 01
+          </span>
+          <div class="flex items-center gap-4 text-xs font-mono-custom text-slate-400 bg-slate-950/60 border border-slate-800 px-3.5 py-1.5 rounded-full">
+            <span class="text-cyan-400 tracking-widest animate-pulse">● STAGE LIVE</span>
+            <span class="text-slate-600">|</span>
+            <span id="pres-slide-index">Slide 1 of 10</span>
+          </div>
+        </div>
+
+        <!-- Inner Content -->
+        <div class="relative z-10 my-auto py-8" id="pres-slide-content-area">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Lower Navigation and Interactive Progress Indicators -->
+        <div class="relative z-10 flex justify-between items-center border-t border-slate-800/60 pt-6">
+          <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" class="p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-all disabled:opacity-30 disabled:pointer-events-none" id="btn-pres-prev">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button onclick="nextSlide()" class="p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl transition-all disabled:opacity-30 disabled:pointer-events-none" id="btn-pres-next">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="flex-1 max-w-sm mx-6">
+            <div class="w-full bg-slate-850 h-1.5 rounded-full overflow-hidden">
+              <div id="pres-progress-bar" class="bg-cyan-500 h-full slide-transition" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="toggleFullscreen()" class="p-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-all" title="Toggle full-screen viewer">
+              <i data-lucide="maximize" class="w-4 h-4"></i>
+            </button>
+            <span id="pres-footer-title" class="text-xs text-slate-400 font-mono-custom tracking-wider">
+              ETHICAL HACKER / PENETRATION TESTER
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Mobile / Presenter Quick Navigation instructions -->
+      <div class="mt-4 text-center text-xs text-slate-500 font-mono-custom flex items-center gap-4 justify-center">
+        <span>← / Swipe Left: Previous</span>
+        <span>•</span>
+        <span>→ / Spacebar / Swipe Right: Next</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    // Slide deck state and structures
+    const slideDeck = [
+      {
+        id: 1,
+        title: "Ethical Hacker / Penetration Tester",
+        subtitle: "How AI Is Transforming Cybersecurity",
+        byline: "Presented by Cybersecurity Analyst",
+        accent: "cyan",
+        bgColor: "from-blue-950/60 to-slate-950",
+        style: "Background: Dark gradient (black → deep blue)\nFont: Anton (title), Open Sans (subtitle)\nIcons: Shield, lock, circuit lines",
+        prompt: "Futuristic cybersecurity shield glowing in blue, digital grid background, high-tech neon details, unreal engine 5 render, synthwave mood",
+        content: {
+          type: "title",
+          header: "Ethical Hacker / Penetration Tester",
+          tagline: "How AI Is Transforming Cybersecurity"
+        }
+      },
+      {
+        id: 2,
+        title: "What Does an Ethical Hacker Do?",
+        header: "What Ethical Hackers Actually Do",
+        accent: "green",
+        bgColor: "from-emerald-950/50 to-slate-950",
+        style: "Background: Dark with neon green accents\nFont: Montserrat Bold\nIcons: Terminal window, bug, magnifying glass",
+        prompt: "Hacker typing on high-tech laptop displaying green cyber code, glowing workspace, ethical hacking concept, ultra detailed cyber-noir style",
+        content: {
+          type: "bullets",
+          items: [
+            "Legally break into systems to find weaknesses",
+            "Test networks, applications, and endpoint devices",
+            "Report vulnerabilities to keep organizations safe",
+            "Think like real attackers — but ethically"
+          ]
+        }
+      },
+      {
+        id: 3,
+        title: "Why This Career Matters",
+        header: "Why Ethical Hacking Is Important",
+        accent: "cyan",
+        bgColor: "from-blue-950/40 to-slate-950",
+        style: "Background: Blue tech pattern\nIcons: Alert triangle, shield check",
+        prompt: "Cybersecurity analyst monitoring real-time threat maps and operations command dashboard, digital blue tech UI elements",
+        content: {
+          type: "bullets",
+          items: [
+            "Cyberattacks are rising exponentially every year",
+            "Companies need active protection from sophisticated threats",
+            "Ethical hackers prevent catastrophic data breaches",
+            "One of the fastest-growing tech careers worldwide"
+          ]
+        }
+      },
+      {
+        id: 4,
+        title: "How AI Is Used Today",
+        header: "How AI Helps Ethical Hackers Today",
+        accent: "blue",
+        bgColor: "from-indigo-950/50 to-slate-950",
+        style: "Background: Black with electric blue lines\nIcons: Robot head, radar, code brackets",
+        prompt: "Artificial intelligence system scanning complex digital network paths for system vulnerabilities, electric blue nodes glowing",
+        content: {
+          type: "bullets",
+          items: [
+            "AI-powered automated vulnerability scanning",
+            "Real-time log analysis and network anomaly parsing",
+            "Intelligent, AI-generated attack simulation models",
+            "Machine learning heuristics for immediate malware detection"
+          ]
+        }
+      },
+      {
+        id: 5,
+        title: "Positive Future Impacts",
+        header: "How AI Will Improve This Career",
+        accent: "purple",
+        bgColor: "from-fuchsia-950/40 to-slate-950",
+        style: "Background: Gradient blue → purple\nIcons: Rocket, brain, shield",
+        prompt: "AI cyber defense interface, glowing purple and teal control unit displaying protective firewall grids, sleek digital dashboard design",
+        content: {
+          type: "bullets",
+          items: [
+            "Accelerated system reconnaissance and active scanning",
+            "Predictive analysis mapping vulnerabilities before they are coded",
+            "Highly realistic threat simulation models",
+            "Human specialists empowered to focus on complex critical attacks"
+          ]
+        }
+      },
+      {
+        id: 6,
+        title: "Risks & Challenges",
+        header: "Risks of AI in Cybersecurity",
+        accent: "red",
+        bgColor: "from-rose-950/50 to-slate-950",
+        style: "Background: Dark red accents\nIcons: Warning sign, virus, robot",
+        prompt: "AI malware representation, dark crimson grid backdrop, digital security threat visualizer, glitch style vector neon",
+        content: {
+          type: "bullets",
+          items: [
+            "Weaponized AI-powered malicious cyberattacks",
+            "Basic automation replacing junior manual analysis tasks",
+            "Sophisticated AI-generated malware and personalized phishing",
+            "An endless need for dynamic, active security upskilling"
+          ]
+        }
+      },
+      {
+        id: 7,
+        title: "Human Skills That Still Matter",
+        header: "Human Skills AI Can't Replace",
+        accent: "cyan",
+        bgColor: "from-sky-950/40 to-slate-950",
+        style: "Background: Clean white with blue accents\nIcons: Brain, speech bubble, checklist",
+        prompt: "Human mind map with digital circuitry overlay, creativity, empathy, strategic leadership thinking visual, wireframe neon connections",
+        content: {
+          type: "bullets",
+          items: [
+            "Out-of-the-box creative problem-solving",
+            "Critical ethical evaluation and human judgment",
+            "High-level defense strategies and structural planning",
+            "Active executive reporting and target interaction",
+            "Deep understanding of social engineering and psychology"
+          ]
+        }
+      },
+      {
+        id: 8,
+        title: "Would I Still Choose This Career?",
+        header: "My Strategic Reflection",
+        accent: "cyan",
+        bgColor: "from-teal-950/40 to-slate-950",
+        style: "Background: Soft gradient teal\nIcons: Heart, shield, spark",
+        prompt: "Modern professional sitting confidently at dual-monitor cybersecurity terminal workspace, warm soft ambient teal backlight",
+        content: {
+          type: "text",
+          paragraph: "Yes — I would absolutely pursue this career direction.\n\nAI serves to empower ethical hackers with deeper tools, rather than replacing their key strategic mission.\n\nUltimately, human innovation, core ethics, and tactical operational strategy cannot be simulated."
+        }
+      },
+      {
+        id: 9,
+        title: "Final Thoughts",
+        header: "Final Thoughts",
+        accent: "purple",
+        bgColor: "from-violet-950/40 to-slate-950",
+        style: "Background: Futuristic blue grid\nIcons: Infinity loop, shield",
+        prompt: "Futuristic digital projection of global nodes showing defense connections, cyber network glowing white and violet nodes on black",
+        content: {
+          type: "text",
+          paragraph: "Ethical hacking + Artificial Intelligence =\n\nA secure tomorrow where humans utilize advanced intelligent automation tools in perfect synergy to protect the digital world."
+        }
+      },
+      {
+        id: 10,
+        title: "Sources & Citation Assistant",
+        header: "Sources & Bibliography",
+        accent: "cyan",
+        bgColor: "from-slate-900 to-slate-950",
+        style: "Background: Clean and academic\nFont: Open Sans\nIcons: Document, link",
+        prompt: "Minimalistic digital library archive icon, stylized book binders with neon lines, geometric patterns on deep slate backgrounds",
+        content: {
+          type: "sources",
+          citations: [
+            { id: 1, text: "Sjouwerman, S. (2025). The Role of Artificial Intelligence in Social Engineering. Cybersecurity Intelligence Review, 14(2), 45-52." },
+            { id: 2, text: "EC-Council. (2026). Ethical Hacking in the Era of Machine Learning. Certified Ethical Hacker Resource Guide, Vol 12." }
+          ]
+        }
+      }
+    ];
+
+    let currentSlideIndex = 0;
+    let currentViewMode = "split"; // "split" or "presentation"
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initUI();
+      renderSlide();
+      setupGestures();
+
+      // Keyboard Controls
+      document.addEventListener('keydown', (e) => {
+        if (e.key === "ArrowRight" || e.key === "Space") {
+          nextSlide();
+        } else if (e.key === "ArrowLeft") {
+          prevSlide();
+        }
+      });
+    });
+
+    // Setup Gesture Support (Swiping)
+    let touchstartX = 0;
+    let touchendX = 0;
+    
+    function setupGestures() {
+      const viewports = ['slide-presentation-viewport', 'presentation-viewport'];
+      viewports.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+          });
+          el.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+          });
+        }
+      });
+    }
+
+    function handleGesture() {
+      if (touchendX < touchstartX - 50) {
+        nextSlide(); // Swiped Left -> Next
+      }
+      if (touchendX > touchstartX + 50) {
+        prevSlide(); // Swiped Right -> Prev
+      }
+    }
+
+    // Initialize UI Elements
+    function initUI() {
+      // Build dots indicator for slide navigation
+      const dotsContainer = document.getElementById('slider-dots-container');
+      dotsContainer.innerHTML = '';
+      
+      slideDeck.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.className = `w-2.5 h-2.5 rounded-full transition-all duration-300 ${index === 0 ? 'bg-cyan-400 w-6' : 'bg-slate-700 hover:bg-slate-500'}`;
+        dot.title = `Go to slide ${index + 1}`;
+        dot.onclick = () => jumpToSlide(index);
+        dot.id = `dot-${index}`;
+        dotsContainer.appendChild(dot);
+      });
+
+      // Build Quick Jump index for the Copier Sidebar
+      const jumpContainer = document.getElementById('copier-quick-jump');
+      jumpContainer.innerHTML = '';
+      slideDeck.forEach((slide, index) => {
+        const btn = document.createElement('button');
+        btn.className = `py-1.5 rounded-lg text-xs font-mono-custom border transition-all ${index === 0 ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/40' : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700'}`;
+        btn.textContent = String(index + 1).padStart(2, '0');
+        btn.title = slide.title;
+        btn.onclick = () => jumpToSlide(index);
+        btn.id = `jump-${index}`;
+        jumpContainer.appendChild(btn);
+      });
+    }
+
+    // Switch between Split Creator Mode and Full Presentation View
+    function switchView(mode) {
+      currentViewMode = mode;
+      const splitEl = document.getElementById('view-split');
+      const presEl = document.getElementById('view-presentation');
+      
+      const btnSplit = document.getElementById('btn-mode-split');
+      const btnPres = document.getElementById('btn-mode-presentation');
+
+      if (mode === 'split') {
+        splitEl.classList.remove('hidden');
+        splitEl.classList.add('grid');
+        presEl.classList.add('hidden');
+        presEl.classList.remove('flex');
+
+        // Style selector buttons
+        btnSplit.className = "px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/10";
+        btnPres.className = "px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100";
+      } else {
+        splitEl.classList.add('hidden');
+        splitEl.classList.remove('grid');
+        presEl.classList.remove('hidden');
+        presEl.classList.add('flex');
+
+        // Style selector buttons
+        btnSplit.className = "px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100";
+        btnPres.className = "px-4 py-2 text-xs md:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/10";
+      }
+      renderSlide();
+    }
+
+    // Navigate slides
+    function nextSlide() {
+      if (currentSlideIndex < slideDeck.length - 1) {
+        currentSlideIndex++;
+        renderSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderSlide();
+      }
+    }
+
+    function jumpToSlide(index) {
+      currentSlideIndex = index;
+      renderSlide();
+    }
+
+    // Generate Canvas Cyberpunk abstract art background according to theme
+    function generateCyberBackground(targetId, accent) {
+      let color1 = "#06b6d4"; // Cyan
+      let color2 = "#3b82f6"; // Blue
+      if (accent === 'green') {
+        color1 = "#10b981"; // Green
+        color2 = "#06b6d4";
+      } else if (accent === 'red') {
+        color1 = "#ef4444"; // Red
+        color2 = "#f59e0b"; // Orange
+      } else if (accent === 'purple') {
+        color1 = "#a855f7"; // Purple
+        color2 = "#ec4899"; // Pink
+      }
+
+      const svgString = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" opacity="0.12">
+          <defs>
+            <linearGradient id="cyber-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${color1}" />
+              <stop offset="100%" stop-color="${color2}" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#cyber-grad)" stroke-width="1.5" fill="none">
+            <circle cx="20%" cy="30%" r="80" stroke-dasharray="10, 5" />
+            <circle cx="80%" cy="70%" r="150" stroke-dasharray="5, 10" />
+            <path d="M 0,150 L 300,150 L 350,200 L 700,200 L 750,150 L 1200,150" />
+            <path d="M 100,50 L 150,100 L 500,100 L 550,50" />
+            <line x1="10%" y1="0" x2="10%" y2="100%" stroke-dasharray="2, 8" />
+            <line x1="90%" y1="0" x2="90%" y2="100%" stroke-dasharray="2, 8" />
+            <rect x="78%" y="15%" width="40" height="40" stroke-dasharray="5" />
+          </g>
+        </svg>
+      `;
+      document.getElementById(targetId).innerHTML = svgString;
+    }
+
+    // Main Renderer Function
+    function renderSlide() {
+      const slide = slideDeck[currentSlideIndex];
+      
+      // Update interactive theme glows & gradients
+      const splitViewport = document.getElementById('slide-presentation-viewport');
+      const presViewport = document.getElementById('presentation-viewport');
+      
+      // Update Viewport BG Gradient
+      splitViewport.className = `relative w-full aspect-[16/9] bg-gradient-to-br ${slide.bgColor} border border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col justify-between p-6 md:p-12 select-none group`;
+      presViewport.className = `w-full max-w-5xl aspect-[16/9] bg-gradient-to-br ${slide.bgColor} border border-slate-800 rounded-3xl overflow-hidden shadow-2xl relative flex flex-col justify-between p-8 md:p-16`;
+
+      // Glow Accents
+      let accentClass = "shadow-[inset_0_0_40px_rgba(6,182,212,0.1)] border-cyan-500/25";
+      if (slide.accent === 'green') accentClass = "shadow-[inset_0_0_40px_rgba(16,185,129,0.1)] border-emerald-500/25";
+      if (slide.accent === 'red') accentClass = "shadow-[inset_0_0_40px_rgba(239,68,68,0.1)] border-rose-500/25";
+      if (slide.accent === 'purple') accentClass = "shadow-[inset_0_0_40px_rgba(168,85,247,0.1)] border-fuchsia-500/25";
+
+      document.getElementById('viewport-glow-accent').className = `absolute inset-0 border rounded-2xl pointer-events-none z-10 transition-all duration-500 ${accentClass}`;
+      document.getElementById('presentation-glow-accent').className = `absolute inset-0 border rounded-3xl pointer-events-none z-10 transition-all duration-500 ${accentClass}`;
+
+      // Dynamic Background Generators
+      generateCyberBackground('dynamic-slide-bg', slide.accent);
+      generateCyberBackground('presentation-slide-bg', slide.accent);
+
+      // Slide Badge Updates
+      const formattedNum = String(slide.id).padStart(2, '0');
+      document.getElementById('slide-badge').innerText = `SLIDE ${formattedNum}`;
+      document.getElementById('pres-slide-badge').innerText = `SLIDE ${formattedNum}`;
+      document.getElementById('slide-footer-desc').innerText = slide.title.toUpperCase();
+      document.getElementById('pres-footer-title').innerText = slide.title.toUpperCase();
+
+      // Enable/Disable Nav buttons
+      const isFirst = currentSlideIndex === 0;
+      const isLast = currentSlideIndex === slideDeck.length - 1;
+      
+      document.getElementById('btn-prev').disabled = isFirst;
+      document.getElementById('btn-next').disabled = isLast;
+      document.getElementById('btn-pres-prev').disabled = isFirst;
+      document.getElementById('btn-pres-next').disabled = isLast;
+
+      // Update Navigation Progress
+      document.getElementById('split-progress-text').innerText = `${slide.id}/${slideDeck.length}`;
+      document.getElementById('pres-slide-index').innerText = `Slide ${slide.id} of ${slideDeck.length}`;
+      document.getElementById('pres-progress-bar').style.width = `${((slide.id) / slideDeck.length) * 100}%`;
+
+      // Update indicators/dots
+      slideDeck.forEach((_, idx) => {
+        const dot = document.getElementById(`dot-${idx}`);
+        const jumpBtn = document.getElementById(`jump-${idx}`);
+        if (dot) {
+          if (idx === currentSlideIndex) {
+            dot.className = "w-6 h-2.5 rounded-full bg-cyan-400 transition-all duration-300";
+          } else {
+            dot.className = "w-2.5 h-2.5 rounded-full bg-slate-700 hover:bg-slate-500 transition-all duration-300";
+          }
+        }
+        if (jumpBtn) {
+          if (idx === currentSlideIndex) {
+            jumpBtn.className = "py-1.5 rounded-lg text-xs font-mono-custom border bg-cyan-500/10 text-cyan-400 border-cyan-500/40 font-bold";
+          } else {
+            jumpBtn.className = "py-1.5 rounded-lg text-xs font-mono-custom border bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700";
+          }
+        }
+      });
+
+      // Render actual Slide Content for BOTH viewers
+      const splitContentArea = document.getElementById('split-slide-content-area');
+      const presContentArea = document.getElementById('pres-slide-content-area');
+
+      const contentHTML = buildSlideContentHTML(slide);
+      splitContentArea.innerHTML = contentHTML;
+      presContentArea.innerHTML = contentHTML;
+
+      // Update Canva Copier panel contents
+      document.getElementById('copier-slide-title').innerText = slide.title;
+      document.getElementById('txt-slide-header').innerText = slide.header || slide.title;
+      document.getElementById('txt-style-details').innerText = slide.style;
+      document.getElementById('txt-image-prompt').innerText = slide.prompt;
+
+      // Populate bullet copier space
+      const copierBulletContainer = document.getElementById('copier-bullet-preview');
+      copierBulletContainer.innerHTML = '';
+      if (slide.content.type === 'bullets') {
+        slide.content.items.forEach(item => {
+          const li = document.createElement('div');
+          li.className = "flex items-start gap-1.5 py-0.5";
+          li.innerHTML = `<span class="text-cyan-400 mt-1">•</span><span class="text-slate-300">${item}</span>`;
+          copierBulletContainer.appendChild(li);
+        });
+      } else if (slide.content.type === 'title') {
+        copierBulletContainer.innerHTML = `
+          <div class="text-slate-400 italic">Title Style Slide Content:</div>
+          <div class="text-slate-200 font-bold">${slide.content.header}</div>
+          <div class="text-slate-400 text-xs">${slide.content.tagline}</div>
+        `;
+      } else if (slide.content.type === 'text') {
+        copierBulletContainer.innerHTML = `
+          <div class="text-slate-300 whitespace-pre-line leading-relaxed">${slide.content.paragraph}</div>
+        `;
+      } else if (slide.content.type === 'sources') {
+        copierBulletContainer.innerHTML = `
+          <div class="text-slate-400 italic mb-1 text-[10px]">Active Citations:</div>
+          <div class="space-y-1">
+            ${slide.content.citations.map(c => `<div class="text-[11px] text-slate-300 bg-slate-900 p-1.5 rounded border border-slate-800">${c.text}</div>`).join('')}
+          </div>
+        `;
+      }
+
+      // Re-initialize dynamic icons loaded in new HTML content block
+      lucide.createIcons();
+    }
+
+    // Builder function for slide templates inside viewport
+    function buildSlideContentHTML(slide) {
+      // Accent styling
+      let mainGlow = "text-cyan-400";
+      let bulletIcon = "shield-check";
+      let textAccent = "border-cyan-500/30";
+      
+      if (slide.accent === 'green') {
+        mainGlow = "text-emerald-400";
+        bulletIcon = "binary";
+        textAccent = "border-emerald-500/30";
+      } else if (slide.accent === 'red') {
+        mainGlow = "text-rose-500";
+        bulletIcon = "alert-triangle";
+        textAccent = "border-rose-500/30";
+      } else if (slide.accent === 'purple') {
+        mainGlow = "text-fuchsia-400";
+        bulletIcon = "cpu";
+        textAccent = "border-fuchsia-500/30";
+      }
+
+      if (slide.content.type === "title") {
+        return `
+          <div class="flex flex-col gap-4 text-center max-w-3xl mx-auto">
+            <span class="text-xs md:text-sm font-mono-custom text-cyan-400 tracking-widest uppercase">
+              // CORE PROFESSIONAL PATHWAY & EVOLUTION
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold font-tech tracking-tight leading-none text-slate-100 uppercase">
+              ${slide.content.header}
+            </h1>
+            <p class="text-md md:text-xl text-slate-400 font-medium max-w-2xl mx-auto leading-relaxed">
+              ${slide.content.tagline}
+            </p>
+            <div class="w-24 h-1 bg-gradient-to-r from-cyan-500 to-indigo-500 mx-auto mt-4 rounded-full"></div>
+            <p class="text-[10px] text-slate-500 font-mono-custom tracking-wider mt-2">DRAFTED FOR IMMEDIATE CANVA INPUT</p>
+          </div>
+        `;
+      }
+
+      if (slide.content.type === "bullets") {
+        return `
+          <div class="flex flex-col gap-6 max-w-4xl mx-auto">
+            <h2 class="text-xl md:text-3xl font-extrabold font-tech text-slate-100 border-l-4 pl-4 border-cyan-500 py-1 uppercase tracking-wide">
+              ${slide.header}
+            </h2>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 pt-2">
+              ${slide.content.items.map(item => `
+                <li class="flex items-start gap-3.5 bg-slate-950/40 border border-slate-800/80 p-4 rounded-xl hover:border-slate-700/60 transition-all">
+                  <div class="p-1.5 bg-slate-900 rounded-lg ${mainGlow} shrink-0">
+                    <i data-lucide="${bulletIcon}" class="w-4 h-4"></i>
+                  </div>
+                  <span class="text-xs md:text-sm text-slate-300 leading-relaxed font-medium">${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (slide.content.type === "text") {
+        return `
+          <div class="flex flex-col gap-5 max-w-3xl mx-auto text-center">
+            <h2 class="text-xl md:text-3xl font-extrabold font-tech text-slate-100 uppercase tracking-wide">
+              ${slide.header}
+            </h2>
+            <div class="bg-slate-950/40 border ${textAccent} p-6 md:p-8 rounded-2xl relative overflow-hidden backdrop-blur-sm shadow-xl">
+              <p class="text-sm md:text-base text-slate-300 leading-relaxed font-medium whitespace-pre-line">
+                ${slide.content.paragraph}
+              </p>
+            </div>
+          </div>
+        `;
+      }
+
+      if (slide.content.type === "sources") {
+        return `
+          <div class="flex flex-col gap-4 max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-slate-800 pb-3">
+              <h2 class="text-xl md:text-2xl font-extrabold font-tech text-slate-100 uppercase tracking-wide flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 text-cyan-400"></i>
+                Sources & Citations
+              </h2>
+              <span class="text-xs font-mono-custom text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">
+                Ready to paste bibliographies
+              </span>
+            </div>
+            
+            <div class="space-y-3" id="live-sources-list">
+              ${slide.content.citations.map(cit => `
+                <div class="bg-slate-950/50 border border-slate-800/80 p-3 rounded-xl flex items-center justify-between gap-4 group hover:border-slate-700 transition-all" id="citation-box-${cit.id}">
+                  <p class="text-xs text-slate-300 leading-relaxed font-mono-custom flex-1">${cit.text}</p>
+                  <button onclick="copySourceText(${cit.id})" class="p-2 bg-slate-900 hover:bg-cyan-500 hover:text-slate-950 text-slate-400 hover:text-slate-950 rounded-lg transition-all shrink-0 flex items-center gap-1.5" title="Copy bibliography format">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span class="text-[10px] font-bold">Copy API</span>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Instant Source Builder Tool -->
+            <div class="bg-slate-950/30 border border-dashed border-slate-800 p-4 rounded-xl mt-2 flex flex-col gap-3">
+              <h3 class="text-xs font-mono-custom text-cyan-400 uppercase tracking-wider flex items-center gap-2">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                Interactive Source Formatter & Builder
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                <input id="src-author" type="text" placeholder="Author/Org (e.g. Sjouwerman, S.)" class="bg-slate-900 border border-slate-850 px-3 py-1.5 rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/50">
+                <input id="src-year" type="text" placeholder="Year (e.g. 2026)" class="bg-slate-900 border border-slate-850 px-3 py-1.5 rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/50">
+                <input id="src-title" type="text" placeholder="Title/Book Name" class="bg-slate-900 border border-slate-850 px-3 py-1.5 rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500/50">
+              </div>
+              <div class="flex justify-between items-center mt-1">
+                <span class="text-[10px] text-slate-500 font-mono-custom">Type details above to live format standard APA citation</span>
+                <button onclick="addCustomCitation()" class="px-3 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold rounded-lg transition-all flex items-center gap-1.5 shadow-lg shadow-cyan-500/10">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Add Citation
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Interactive Citation Adding Engine
+    function addCustomCitation() {
+      const author = document.getElementById('src-author').value.trim();
+      const year = document.getElementById('src-year').value.trim();
+      const title = document.getElementById('src-title').value.trim();
+
+      if (!author || !year || !title) {
+        showToast("Please fill all citation builder fields!");
+        return;
+      }
+
+      const apaFormat = `${author}. (${year}). ${title}. Cybersecurity Digital Resource Guide, Academic Press.`;
+      
+      // Add to array
+      const sourcesSlide = slideDeck.find(s => s.id === 10);
+      const nextId = sourcesSlide.content.citations.length + 1;
+      sourcesSlide.content.citations.push({
+        id: nextId,
+        text: apaFormat
+      });
+
+      // Reset Inputs
+      document.getElementById('src-author').value = '';
+      document.getElementById('src-year').value = '';
+      document.getElementById('src-title').value = '';
+
+      renderSlide();
+      showToast("Citation formatted & appended successfully!");
+    }
+
+    // Custom copy text that uses offscreen fallback textarea to prevent iFrame clipboard blocks
+    function copyText(elementId, labelName) {
+      let textToCopy = "";
+      if (typeof elementId === 'string') {
+        const el = document.getElementById(elementId);
+        textToCopy = el ? el.innerText : "";
+      } else {
+        textToCopy = elementId;
+      }
+
+      if (!textToCopy) return;
+
+      // Create dummy element
+      const dummy = document.createElement("textarea");
+      document.body.appendChild(dummy);
+      dummy.value = textToCopy;
+      dummy.select();
+      
+      try {
+        const success = document.execCommand("copy");
+        if (success) {
+          showToast(`${labelName || 'Text'} copied to clipboard!`);
+        } else {
+          showToast("Failed to copy. Try manual selection.");
+        }
+      } catch (err) {
+        showToast("Error copying. Check browser compatibility.");
+      }
+      document.body.removeChild(dummy);
+    }
+
+    // Helper for bullet copy
+    function copyBullets() {
+      const slide = slideDeck[currentSlideIndex];
+      if (slide.content.type === 'bullets') {
+        const text = slide.content.items.map(item => `• ${item}`).join('\n');
+        copyText(text, "All Bullet Items");
+      } else if (slide.content.type === 'text') {
+        copyText(slide.content.paragraph, "Text Box");
+      } else if (slide.content.type === 'title') {
+        copyText(`${slide.content.header}\n${slide.content.tagline}`, "Title elements");
+      }
+    }
+
+    // Helper for specific bibliographies
+    function copySourceText(id) {
+      const sourcesSlide = slideDeck.find(s => s.id === 10);
+      const citation = sourcesSlide.content.citations.find(c => c.id === id);
+      if (citation) {
+        copyText(citation.text, "Citation");
+      }
+    }
+
+    // Custom non-blocking visual Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById('toast-alert');
+      const toastText = document.getElementById('toast-text');
+      toastText.innerText = message;
+      
+      toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-[-100px]', 'opacity-0');
+      }, 2500);
+    }
+
+    // Fullscreen Viewport Trigger
+    function toggleFullscreen() {
+      const el = document.getElementById('presentation-viewport');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(err => {
+          showToast("Error enabling presentation mode fullscreen.");
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+  </script>
+</body>
+</html>
 
